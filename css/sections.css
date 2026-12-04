@@ -155,7 +155,6 @@
         		      display: block;
 		              filter: drop-shadow(0 24px 32px rgba(var(--color-texto-rgb), 0.16));
         		      transform: translateY(0);
-        		      animation: envelopePulse 2.9s ease-in-out infinite;
         		    }
         		
         		    .envelope-letter {
@@ -341,20 +340,8 @@
         		      position: relative;
         		      z-index: 2;
         		      height: 100%;
-        		      opacity: 0;
-        		      transform: scale(0.94) translateY(24px);
-        		      filter: blur(8px);
-        		      pointer-events: none;
-        		      transition: opacity 1s ease, transform 1s ease, filter 1s ease;
         		    }
-        		
-        		    .invitation-wrapper.show {
-        		      opacity: 1;
-        		      transform: scale(1) translateY(0);
-        		      filter: blur(0);
-        		      pointer-events: auto;
-        		    }
-        		
+
         		    .content {
         		      position: relative;
         		      z-index: 2;
@@ -1227,66 +1214,6 @@
         		
         		    
         		
-        		    @keyframes envelopePulse {
-        		      0%, 100% { transform: translateY(0) scale(1); }
-        		      50% { transform: translateY(-8px) scale(1.015); }
-        		    }
-        		
-        		    
-        		
-        		    
-        		
-        		    
-
-					.hero-rings-icon {
-  animation: floatRing 3s ease-in-out infinite;
-  transform-origin: center;
-}
-
-/* Animación */
-@keyframes floatRing {
-  0% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(5deg);
-  }
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-}
-
-h1 {
-  animation: zoomIn 8.6s ease-out both;
-}
-
-@keyframes zoomIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.date-card {
-  animation: cardFloat 4s ease-in-out infinite;
-}
-
-@keyframes cardFloat {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
 .photo-section {
     position: relative;
 	border-radius: 10px !important;
@@ -1312,52 +1239,6 @@ h1 {
 .photo-section:hover img {
     transform: scale(1.03);
 }
-.photo-section {
-    opacity: 0;
-    transform: translateY(30px);
-    transition:
-        opacity 1s ease,
-        transform 1s ease;
-}
-
-.photo-section.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.hero p {
-    opacity: 0;
-    animation: fadeText 8s ease forwards;
-    animation-delay: 0.8s;
-}
-
-@keyframes fadeText {
-    to {
-        opacity: 10;
-    }
-}
-
-.event-large-card {
-    animation: floatingCard 5s ease-in-out infinite;
-}
-
-@keyframes floatingCard {
-    0% {
-        transform: translateY(0);
-        box-shadow: 0 12px 26px rgba(var(--color-texto-rgb), .08);
-    }
-
-    50% {
-        transform: translateY(-6px);
-        box-shadow: 0 22px 40px rgba(var(--color-texto-rgb), .15);
-    }
-
-    100% {
-        transform: translateY(0);
-        box-shadow: 0 12px 26px rgba(var(--color-texto-rgb), .08);
-    }
-}
-
 /* Sistema visual premium: tipografía, ritmo, superficies y acciones. */
 body {
   font-family: var(--font-body, "Montserrat"), sans-serif;
@@ -1572,10 +1453,6 @@ body {
   animation: none;
 }
 
-.invitation-wrapper {
-  transition-duration: 0.7s;
-}
-
 .envelope-button {
   min-height: 190px;
   touch-action: manipulation;
@@ -1617,7 +1494,6 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  animation: hero-image-in 900ms ease-out both;
 }
 
 .hero .small-title,
@@ -1637,13 +1513,7 @@ body {
   backdrop-filter: blur(10px);
 }
 
-.hero .small-title {
-  animation: hero-copy-in 550ms 180ms both;
-}
 
-.hero h1 {
-  animation: hero-copy-in 650ms 260ms both;
-}
 
 .hero .ampersand {
   color: var(--color-blanco);
@@ -1658,7 +1528,6 @@ body {
   stroke-width: 1.15;
   stroke-linecap: round;
   stroke-linejoin: round;
-  animation: hero-copy-in 550ms 390ms both;
 }
 
 .hero .date-card {
@@ -1668,7 +1537,6 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.55);
   background: rgba(18, 24, 19, 0.2);
   backdrop-filter: blur(10px);
-  animation: hero-copy-in 550ms 460ms both;
 }
 
 .hero .date-main {
@@ -1693,7 +1561,6 @@ body {
   text-decoration: none;
   text-transform: uppercase;
   transition: opacity 250ms ease;
-  animation: hero-copy-in 500ms 700ms both;
 }
 
 .scroll-cue span:last-child {
@@ -1884,25 +1751,10 @@ body {
 }
 
 .final-message .final-names {
-  font-size: clamp(2.5rem, 10vw, 3.5rem);
+  font-size: clamp(1.75rem, 9vw, 3.5rem);
 }
 
 /* Fase 04: reveals reutilizables, feedback táctil y foco visible. */
-.content > .quote,
-.content > .section,
-.content > .wedding-divider {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 550ms ease, transform 550ms ease;
-}
-
-.content > .quote.is-visible,
-.content > .section.is-visible,
-.content > .wedding-divider.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 .button:active,
 .music-button:active,
 .image-viewer-close:active,
@@ -1926,21 +1778,6 @@ body {
   outline-offset: 3px;
 }
 
-@keyframes hero-copy-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes hero-image-in {
-  from { opacity: 0.65; transform: scale(1.025); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-
-
-
-    
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1951,11 +1788,6 @@ body {
     transition-duration: 0.01ms !important;
   }
 
-  .photo-section,
-  .photo-section.show {
-    opacity: 1 !important;
-    transform: none !important;
-  }
 }
 
 /* Fase 05 — lenguaje editorial, ilustración lineal y controles refinados. */
@@ -2469,11 +2301,8 @@ body {
 .envelope-card {
   width: min(100%, 320px);
   height: 232px;
-  animation: openingEnvelopeEnter .75s cubic-bezier(.2,.72,.25,1) both;
   filter: drop-shadow(0 26px 28px rgba(var(--color-texto-rgb), .19));
 }
-.opening-screen.is-ready .opening-label { animation: openingTextEnter .5s .12s both; }
-.opening-screen.is-ready .opening-help { animation: openingTextEnter .48s .82s both; }
 .envelope-letter { transition-duration: .68s; }
 .envelope-flap { transition-duration: .68s; }
 .envelope-text { bottom: 35px; font-size: .7rem; letter-spacing: .14em; }
@@ -2493,15 +2322,9 @@ body {
   letter-spacing: .035em;
 }
 .envelope-button:focus-visible { outline-color: color-mix(in srgb, var(--color-principal) 60%, white); }
-.opening-screen.open-envelope .wax-seal { animation: sealRelease .32s ease-out both; }
-.invitation-wrapper { transition: opacity .68s ease, transform .68s ease, filter .68s ease; }
-@keyframes openingTextEnter { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
-@keyframes openingEnvelopeEnter { from { opacity:0; transform:translateY(34px) scale(.97); } 82% { opacity:1; transform:translateY(-2px) scale(1.005); } to { opacity:1; transform:translateY(0) scale(1); } }
-@keyframes sealRelease { to { opacity:0; transform:translateX(-50%) scale(.35) rotate(12deg); } }
 @media (prefers-reduced-motion: reduce) {
   .opening-screen *, .opening-screen::before, .opening-screen::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
   .opening-screen .envelope-card { animation:none !important; }
-  .invitation-wrapper { transition-duration:.01ms !important; }
 }
 /* Fallback de fondo para navegadores sin color-mix(). */
 .opening-screen {
@@ -2557,11 +2380,6 @@ body {
   font-weight: 500;
 }
 
-.opening-screen.is-ready .opening-label { animation: none; }
-.opening-screen.is-ready .intro-title { animation: openingTextEnter .5s .1s both; }
-.opening-screen.is-ready .intro-highlight { animation: openingTextEnter .5s .22s both; }
-.opening-screen.is-ready .envelope-card { animation-delay: .86s; }
-.opening-screen.is-ready .opening-help { animation-delay: 1.61s; }
 
 @media (max-height: 600px) {
   .opening-content { gap: .65rem; }

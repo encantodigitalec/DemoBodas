@@ -1,4 +1,5 @@
 (function () {
+  if (!window.WEDDING) return;
   const link = document.getElementById('calendarLink');
   if (!link) return;
   const wedding = window.WEDDING || {};

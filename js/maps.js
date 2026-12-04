@@ -1,4 +1,5 @@
 (function () {
+  if (!window.WEDDING) return;
   const config = window.WEDDING?.map || {};
   const openButton = document.getElementById('openMapModal');
   const closeButton = document.getElementById('closeMapModal');
@@ -11,7 +12,9 @@
     return;
   }
   let previousFocus;
-  function show() {
+  function show(event) {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
     previousFocus = document.activeElement;
     const coordinates = `${config.latitude},${config.longitude}`;
     iframe.src = `https://maps.google.com/maps?q=${coordinates}&z=${config.zoom}&output=embed`;
@@ -30,7 +33,7 @@
   if (openButton) openButton.addEventListener('click', show);
   if (closeButton) closeButton.addEventListener('click', hide);
   modal.addEventListener('click', (event) => { if (event.target === modal) hide(); });
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') hide(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && modal.classList.contains('show')) hide(); });
   modal.addEventListener('keydown', (event) => {
     if (event.key !== 'Tab') return;
     const focusable = [...modal.querySelectorAll('button:not([disabled]), a[href], iframe, [tabindex]:not([tabindex="-1"])')];

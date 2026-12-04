@@ -219,11 +219,6 @@
   }
 }
 
-@media (min-width: 700px) and (prefers-reduced-motion: reduce) {
-  .hero-image {
-    animation: none;
-  }
-}
 
 @media (max-width: 360px) {
   .countdown span {

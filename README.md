@@ -82,6 +82,68 @@ se muestra el tema olivo.
 | `images.story`, `images.memory`, `images.closing`, `images.brand` | Opcionales; usa rutas relativas. Si falta una foto se oculta su sección; si falta la marca se oculta su imagen. |
 | `labels`, `theme`, `sections` | Opcionales; etiquetas usan textos por defecto, tema conserva variables CSS base y secciones se muestran salvo las marcadas `false`. |
 
+### Agenda y animaciones por cliente
+
+Edita estas opciones en `config/wedding.js`. Hay un ejemplo completo en
+`config/wedding.example.js`. Las configuraciones anteriores siguen funcionando.
+
+| Opción | Valores y comportamiento |
+| --- | --- |
+| `agenda` | Lista de objetos con `title`, `type`, `time` y `detail`. Solo `title` es obligatorio. Conserva el orden de la lista. Si omites `agenda`, reutiliza los horarios configurados de ceremonia y recepción. Usa `[]` o `agenda: false` en `config/sections.js` para ocultarla. |
+| `agenda[].type` | `ceremony`, `reception`, `photos`, `dinner`, `dance`, `celebration`, `cake` o `location`. Si no se reconoce el tipo, aparece un reloj. `labels.agenda` cambia el título. |
+| `motion.enabled`, `motion.intensity` | `enabled: false` o `intensity: 'off'` desactiva las animaciones. `subtle` suaviza las entradas y `cinematic` es el valor por defecto. |
+| `motion.speed` | Multiplicador entre `0.5` y `2`. `1` conserva la velocidad de diseño. |
+| `motion.ambient`, `motion.iconLoops` | Ajusta cada opción a `false` para apagar el movimiento ornamental o los ciclos internos de los SVG. |
+| `motion.photoEffect` | `reveal` aplica máscara a las fotos interiores y zoom a la portada. `zoom` usa zoom suave. `none` deja las fotos estáticas. |
+| `motion.sectionOverrides` | Sobrescribe opciones por sección. Por ejemplo, `{ dressCode: { enabled: false }, closingImage: { photoEffect: 'zoom' } }`. También admite `opening`, `hero`, `quote` y `divider`. |
+| `decoration.style` | Estilos `botanical`, `floral`, `classic` o `minimal`. El estilo se aplica a los divisores y a la foto final. `minimal` retira estos ornamentos. |
+| `decoration.iconColor`, `decoration.textures` | Usa un color CSS válido o `null` para heredar la paleta. `textures: false` desactiva las texturas. |
+| `decoration.sections`, `decoration.assets` | Usa `false` o un objeto con opciones decorativas para una sección. En `assets` admite rutas locales para `botanical`, `floral`, `classic` y `texture`. |
+
+La preferencia de movimiento reducido del sistema prevalece sobre los ajustes
+de la invitación. Los ciclos SVG duran alrededor de cinco segundos a velocidad normal,
+con reposo dentro de cada ciclo y desfases entre ilustraciones. El movimiento
+ambiental dura alrededor de siete segundos.
+
+### Implementación del plan de animaciones premium
+
+| Secciones auditadas | Integración |
+| --- | --- |
+| Sobre y portada | `js/navigation.js` abre la solapa y la carta, inicia el audio con el gesto y activa la portada al terminar la apertura. `js/motion.js` escalona foto, nombres, anillos, fecha e indicador de desplazamiento. |
+| Historia, mensaje y fotos | `css/motion.css` controla entradas y máscaras. Se mantienen encuadres, carga diferida y galería. Si falta un archivo de foto, el texto de la escena permanece accesible. |
+| Evento, agenda y contador | `js/app.js` deriva las actividades de los datos existentes o lee la agenda explícita. `js/motion.js` comparte un observador para entradas y visibilidad. `js/countdown.js` anima solo los dígitos que cambian y detiene la cuenta al llegar a la fecha. |
+| Vestimenta, regalos, RSVP y despedida | `js/illustrations.js` define ilustraciones SVG originales creadas para esta plantilla. Los grupos internos usan pivotes definidos en CSS. El check del sobre de RSVP es decorativo. El banco conserva su panel nativo y el reproductor se sincroniza con el estado del audio. |
+
+Los ornamentos botánicos, florales y clásicos también son SVG originales. La
+textura se genera con CSS. Los cambios reutilizan las fotos, audio, fuentes y marca
+que ya estaban en el proyecto. Para las fotos intermedias se eligió máscara o
+zoom, con respaldo estático, para mantener la misma composición con movimiento
+reducido y evitar fondos fijos en móvil.
+
+### Verificación local
+
+- Se registró la portada y el sobre antes y después en Chrome a 390 y 1280 px.
+  Las pruebas de diseño incluyeron 320, 375, 390, 414, 768 y 1280 px, además de
+  dos ventanas bajas y texto ampliado al 150%. El reproductor flota en la
+  esquina superior derecha.
+- Se probó la apertura por toque emulado y teclado, el audio, los enlaces
+  generados, el visor de fotos, la cuenta regresiva y la copia bancaria con
+  éxito y error simulado. También se comprobó el movimiento interno de anillos,
+  campana, copas, vestido, corbata, regalo y sobre de RSVP.
+- En el ajuste de portada y despedida se verificaron el reproductor flotante,
+  la hoja animada del calendario y la campana. La despedida acomodó nombres
+  largos a 320 px con texto al 150%, con saltos de línea entre palabras.
+- Se comprobó la reentrada al desplazar y el cambio de
+  visibilidad simulado, además de movimiento reducido, carga limitada, fotos
+  ausentes y ejecución sin JavaScript. Sin JavaScript, el contenido y los
+  enlaces estáticos están disponibles y los horarios se leen en el bloque
+  de detalles del evento.
+- En las mediciones locales de Chrome, el CLS quedó por debajo de 0,05. A
+  390 px, el LCP de la pantalla del sobre fue de 1,48 s en la línea base y
+  de 0,54 a 0,83 s en las últimas corridas. Son muestras de laboratorio.
+  Queda pendiente validar Safari de iPhone y Chrome de Android en
+  dispositivos físicos.
+
 ## Revisar antes de publicar
 
 Abre el `index.html` de la copia en un navegador moderno. Revisa la invitación

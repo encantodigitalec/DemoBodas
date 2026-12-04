@@ -62,6 +62,8 @@ window.WEDDING = {
     accountHolder: 'Daniel Rosendo S\u00e1nchez Perez',
     account: 'Ahorros - 5999999999'
   },
+  motion: { intensity: 'cinematic', speed: 1, ambient: true, iconLoops: true, photoEffect: 'reveal' },
+  decoration: { style: 'botanical', textures: true },
   music: { source: 'assets/audio/cancion.mp3', volume: 0.42, loop: true },
   images: {
     hero: 'assets/images/nuestrahistoria.webp',

@@ -1,4 +1,5 @@
 (function () {
+  if (!window.WEDDING) return;
   const link = document.getElementById('whatsappLink');
   if (!link) return;
   const wedding = window.WEDDING || {};

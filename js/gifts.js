@@ -41,7 +41,9 @@
     return copied;
   }
 
+  let feedbackTimeout;
   copyButton.addEventListener('click', async () => {
+    window.clearTimeout(feedbackTimeout);
     copyButton.disabled = true;
     let copied = false;
     try {
@@ -51,6 +53,6 @@
     }
     feedback.textContent = copied ? 'Número de cuenta copiado.' : 'No se pudo copiar; selecciona el número de cuenta.';
     copyButton.disabled = false;
-    window.setTimeout(() => { feedback.textContent = ''; }, 3500);
+    feedbackTimeout = window.setTimeout(() => { feedback.textContent = ''; }, 3500);
   });
 })();

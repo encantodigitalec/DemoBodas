@@ -1,5 +1,6 @@
 (function () {
-  const wedding = window.WEDDING || {};
+  const wedding = window.WEDDING;
+  if (!wedding) return;
   const couple = wedding.couple || {};
   const labels = wedding.labels || {};
   const date = wedding.date || {};
@@ -21,11 +22,17 @@
   function setNames(element) {
     const firstName = couple.firstName || 'Nombre';
     const secondName = couple.secondName || 'Nombre';
-    element.replaceChildren(document.createTextNode(firstName));
-    const separator = document.createElement('span');
-    separator.className = 'ampersand';
-    separator.textContent = '&';
-    element.append(separator, document.createTextNode(` ${secondName}`));
+    const makeSpan = (className, text) => {
+      const span = document.createElement('span');
+      span.className = className;
+      span.textContent = text;
+      return span;
+    };
+    element.replaceChildren(
+      makeSpan('couple-name', firstName), ' ',
+      makeSpan('ampersand', '&'), ' ',
+      makeSpan('couple-name', secondName)
+    );
   }
 
   function setElementText(element, value) {
@@ -81,15 +88,14 @@
   const heroImage = document.querySelector('.hero-image');
   if (heroImage) {
     const heroSource = images.hero || images.story;
+    heroImage.addEventListener('error', () => { heroImage.hidden = true; }, { once: true });
     if (heroSource) heroImage.src = heroSource;
     else heroImage.closest('.hero-visual').hidden = true;
+    if (heroImage.complete && !heroImage.naturalWidth) heroImage.hidden = true;
     heroImage.style.objectPosition = images.heroPosition || 'center 42%';
   }
   const dateCard = document.querySelector('.date-card');
   if (dateCard) dateCard.hidden = !date.weekday && !date.display;
-  document.getElementById('openingScreen')?.classList.add('is-ready');
-  document.documentElement.classList.remove('opening-pending');
-  if (window.openingReadyFallback) window.clearTimeout(window.openingReadyFallback);
   setText('.quote', messages.quote ? `\u201c${messages.quote}\u201d` : '');
   setText('.photo-section[data-section="story"] .photo-message p', messages.story);
   setText('[data-section="memory"] .photo-message p', messages.memory);
@@ -166,11 +172,16 @@
   const photos = document.querySelectorAll('.photo-section img');
   [images.story, images.memory, images.closing].forEach((src, index) => {
     if (!photos[index]) return;
-    if (src) photos[index].src = src;
-    else photos[index].closest('.photo-section').hidden = true;
-    photos[index].addEventListener('error', () => {
-      photos[index].closest('.photo-section').hidden = true;
-    }, { once: true });
+    if (src) {
+      const photo = photos[index];
+      const showFallback = () => {
+        photo.closest('.photo-card').classList.add('is-unavailable');
+        photo.hidden = true;
+      };
+      photo.addEventListener('error', showFallback, { once: true });
+      photo.src = src;
+      if (photo.complete && !photo.naturalWidth) showFallback();
+    } else photos[index].closest('.photo-section').hidden = true;
   });
   const brand = document.querySelector('.template-brand img');
   if (brand && images.brand) {
@@ -192,12 +203,57 @@
   if (mapButton) {
     mapButton.hidden = !hasMapCoordinates;
     if (hasMapCoordinates) {
+      mapButton.href = `https://www.google.com/maps/search/?api=1&query=${map.latitude},${map.longitude}`;
       mapButton.textContent = map.addressText ? `${labels.map || 'Ver ubicaci\u00f3n'} \u00b7 ${map.addressText}` : (labels.map || 'Ver ubicaci\u00f3n');
     }
   }
   setText('#openGoogleMaps', labels.mapsOpen || 'Abrir en Google Maps');
   setText('#calendarLink', labels.calendar || 'Agregar fecha al calendario');
   setText('#whatsappLink', labels.whatsapp || 'Confirmar por WhatsApp');
+
+  const agenda = document.querySelector('[data-section="agenda"]');
+  if (agenda && sections.agenda !== false) {
+    const activities = Array.isArray(wedding.agenda) ? wedding.agenda : [
+      { type: 'ceremony', title: labels.ceremony || 'Ceremonia religiosa', venue: ceremony },
+      { type: 'reception', title: labels.reception || 'Recepción', venue: reception }
+    ].filter(({ venue }) => sections.event !== false && venue.name && venue.time)
+      .map(({ type, title, venue }) => ({ type, title, time: venue.time, detail: venue.name }));
+    const icons = new Map(Object.entries({
+      ceremony: 'church', reception: 'glasses', photos: 'camera', dinner: 'dinner',
+      dance: 'music', celebration: 'party', cake: 'cake', location: 'location'
+    }));
+    const list = agenda.querySelector('ol');
+    activities.forEach((entry) => {
+      const { type, title, time, detail } = entry || {};
+      if (typeof title !== 'string' || !title.trim()) return;
+      const item = document.createElement('li');
+      const marker = document.createElement('span');
+      const activity = document.createElement('div');
+      const name = document.createElement('h3');
+      item.className = 'agenda-item';
+      marker.className = 'agenda-marker';
+      marker.setAttribute('aria-hidden', 'true');
+      marker.dataset.icon = icons.get(type) || 'clock';
+      activity.className = 'agenda-activity';
+      name.textContent = title.trim();
+      if (typeof time === 'string' && time.trim()) {
+        const timeLabel = document.createElement('span');
+        timeLabel.className = 'agenda-time';
+        timeLabel.textContent = normalizeTime(time);
+        activity.append(timeLabel);
+      }
+      activity.append(name);
+      if (typeof detail === 'string' && detail.trim()) {
+        const description = document.createElement('p');
+        description.textContent = detail.trim();
+        activity.append(description);
+      }
+      item.append(marker, activity);
+      list.append(item);
+    });
+    agenda.hidden = !list.childElementCount;
+    if (labels.agenda) agenda.querySelector('h2').textContent = labels.agenda;
+  }
 
   document.querySelectorAll('[data-section]').forEach((section) => {
     if (sections[section.dataset.section] === false) section.hidden = true;

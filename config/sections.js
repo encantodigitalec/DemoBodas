@@ -2,6 +2,7 @@
 window.WEDDING_SECTIONS = {
   story: true,
   event: true,
+  agenda: true,
   countdown: true,
   memory: true,
   dressCode: true,

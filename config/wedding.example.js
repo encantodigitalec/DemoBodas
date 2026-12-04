@@ -56,6 +56,19 @@ window.WEDDING = {
   map: { latitude: null, longitude: null, zoom: 15, addressText: '' },
   rsvp: { whatsappPhone: '' },
   gifts: { bank: '', accountHolder: '', account: '' },
+  // Omitir agenda reutiliza los horarios de venue. [] oculta la sección.
+  agenda: [
+    { type: 'ceremony', time: '16:00', title: 'Ceremonia', detail: 'Lugar de ceremonia de ejemplo' },
+    { type: 'reception', time: '18:00', title: 'Recepción', detail: 'Recepción de ejemplo' }
+  ],
+  motion: {
+    enabled: true, intensity: 'cinematic', speed: 1, ambient: true, iconLoops: true,
+    photoEffect: 'reveal', sectionOverrides: {}
+  },
+  decoration: {
+    style: 'botanical', iconColor: null, textures: true,
+    sections: {}, assets: {}
+  },
   music: { source: '', volume: 0.4, loop: true },
   images: {
     hero: 'assets/images/nuestrahistoria.webp',

@@ -3,21 +3,10 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Invitación de Boda | Camila & Daniel</title>
     <link rel="icon" type="image/png" href="assets/icons/anillos.png" />
-    <script>
-        document.documentElement.classList.add('opening-pending');
-        window.openingReadyFallback = window.setTimeout(() => {
-            document.documentElement.classList.remove('opening-pending');
-        }, 1400);
-    </script>
     <script src="config/theme.js"></script>
-    <style>
-        .opening-pending #openingScreen .opening-content { visibility: hidden; }
-        html.opening-pending,
-        html.opening-pending body { background: var(--color-fondo, #ece9df); }
-    </style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +18,7 @@
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/sections.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/motion.css" />
 </head>
 
 <body>
@@ -41,7 +31,7 @@
         <!-- =========================================================
          TEXTO PARAMETRIZABLE: pantalla inicial del sobre
          ========================================================= -->
-        <section class="opening-screen" id="openingScreen">
+        <section class="opening-screen" id="openingScreen" hidden>
             <div class="opening-content">
                 <div class="intro-content">
                     <p class="opening-label">
@@ -53,7 +43,7 @@
                 <button class="envelope-button" id="openInvitation" type="button" aria-label="Ver invitación de boda">
                     <span class="envelope-card" aria-hidden="true">
                         <span class="envelope-letter">
-                            <span class="initials"></span>
+                            <span class="initials">C <small>&amp;</small> D</span>
                             <span class="letter-subtitle">Nuestra boda</span>
                         </span>
 
@@ -67,7 +57,7 @@
                             <circle cx="32" cy="32" r="22" />
                             <path d="M19 39c6-1 10-5 13-12 3 7 7 11 13 12M22 43h20" />
                         </svg>
-                        <span class="seal-monogram" id="sealMonogram"></span>
+                        <span class="seal-monogram" id="sealMonogram">CD</span>
                     </span>
                     </span>
                 </button>
@@ -76,9 +66,9 @@
             </div>
         </section>
 
-        <div class="invitation-wrapper" id="invitationWrapper" inert aria-hidden="true">
+        <div class="invitation-wrapper" id="invitationWrapper">
 			
-            <button class="music-button is-paused" id="musicButton" type="button" aria-label="Reproducir música">
+            <button class="music-button is-paused" id="musicButton" type="button" hidden aria-label="Reproducir música">
                 <svg class="music-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18c0 1.4-1.3 2.5-3 2.5S3 19.4 3 18s1.3-2.5 3-2.5 3 1.1 3 2.5Zm11-2c0 1.4-1.3 2.5-3 2.5s-3-1.1-3-2.5 1.3-2.5 3-2.5 3 1.1 3 2.5Z" /></svg>
                 <span class="music-label music-label-full">Nuestra canción</span>
                 <span class="music-label music-label-short">Canción</span>
@@ -87,23 +77,22 @@
                     <svg class="pause-icon" viewBox="0 0 16 16"><path d="M5 4v8M11 4v8" /></svg>
                 </span>
             </button>
-
             <section class="content">
                 <!-- TEXTO PARAMETRIZABLE: portada interna, nombres y mensaje principal -->
-                <section class="hero">
+                <section class="hero" data-section="hero">
                     <div class="hero-visual" aria-hidden="true">
-                        <img class="hero-image" src="assets/images/nuestrahistoria.webp" alt="" fetchpriority="high" decoding="async">
+                        <img class="hero-image" src="assets/images/nuestrahistoria.webp" alt="" width="1024" height="1536" fetchpriority="high" decoding="async">
                     </div>
                     <!-- TEXTO PARAMETRIZABLE: etiqueta principal -->
                     <div class="badge">¡Nos casamos!</div>
                     <p class="small-title">Invitación de boda</p>
-                    <h1>
-            Camila
-            <span class="ampersand">&</span>
-            Daniel
-          </h1>
+                    <h1 class="hero-names" tabindex="-1">
+                        <span class="couple-name">Camila</span>
+                        <span class="ampersand">&amp;</span>
+                        <span class="couple-name">Daniel</span>
+                    </h1>
 
-                    <svg class="hero-rings-icon" viewBox="0 0 106 106" aria-hidden="true"><circle cx="43" cy="56" r="25"/><circle cx="63" cy="50" r="25"/><path d="m38 37 10-2 4 5-5 4-7-2M59 31l10-2 4 5-5 4-7-2"/></svg>
+                    <span class="hero-rings-icon" data-icon="rings" aria-hidden="true"><svg viewBox="0 9 100 72"><circle cx="33" cy="53" r="22"/><circle cx="67" cy="51" r="22"/><path d="m57 30 5-8h11l5 8-11 7z"/></svg></span>
 
                     <!-- TEXTO PARAMETRIZABLE: fecha principal -->
                     <section class="date-card" aria-label="Fecha de la boda">
@@ -120,7 +109,7 @@
 
                 <div class="wedding-divider" aria-hidden="true">
                     <svg viewBox="0 0 260 60" xmlns="http://www.w3.org/2000/svg">
-                        <path class="divider-line" d="M25 35 C70 20, 95 42, 130 30 C165 18, 190 42, 235 35" />
+                        <path class="divider-line" pathLength="1" d="M25 35 C70 20, 95 42, 130 30 C165 18, 190 42, 235 35" />
 
                         <circle class="divider-dot" cx="130" cy="30" r="4" />
 
@@ -153,7 +142,7 @@
 
                 <div class="wedding-divider" aria-hidden="true">
                     <svg viewBox="0 0 260 60" xmlns="http://www.w3.org/2000/svg">
-                        <path class="divider-line" d="M25 35 C70 20, 95 42, 130 30 C165 18, 190 42, 235 35" />
+                        <path class="divider-line" pathLength="1" d="M25 35 C70 20, 95 42, 130 30 C165 18, 190 42, 235 35" />
 
                         <circle class="divider-dot" cx="130" cy="30" r="4" />
 
@@ -184,7 +173,7 @@
 
                     <div class="event-large-list">
                         <div class="event-large-card">
-                            <div class="event-large-icon" aria-hidden="true">
+                            <div class="event-large-icon" data-icon="calendar" aria-hidden="true">
                                 <svg viewBox="0 0 48 48"><rect x="7" y="11" width="34" height="30" rx="3"/><path d="M15 7v9M33 7v9M7 20h34M15 27h5M26 27h7M15 34h5"/></svg>
                             </div>
                             <div class="event-large-content">
@@ -194,7 +183,7 @@
                         </div>
 
                         <div class="event-large-card">
-                            <div class="event-large-icon" aria-hidden="true">
+                            <div class="event-large-icon" data-icon="church" aria-hidden="true">
                                 <svg viewBox="0 0 48 48"><path d="M8 41V20l16-9 16 9v21M5 41h38M20 41V29h8v12M24 4v10M20 8h8M15 24h4M29 24h4"/></svg>
                             </div>
                             <div class="event-large-content">
@@ -205,7 +194,7 @@
                         </div>
 
                         <div class="event-large-card">
-                            <div class="event-large-icon" aria-hidden="true">
+                            <div class="event-large-icon" data-icon="glasses" aria-hidden="true">
                                 <svg viewBox="0 0 48 48"><path d="M38 20c0 10-14 23-14 23S10 30 10 20a14 14 0 1 1 28 0Z"/><circle cx="24" cy="20" r="4"/></svg>
                             </div>
                             <div class="event-large-content">
@@ -219,12 +208,12 @@
                     </div>
 
                     <div class="actions button-location">
-                        <button class="button button-secondary" id="openMapModal" type="button">
+                        <a class="button button-secondary" id="openMapModal" href="https://www.google.com/maps/search/?api=1&amp;query=-2.170998,-79.922359" target="_blank" rel="noopener">
                             Ver Ubicación Recepción
-                        </button>
+                        </a>
                     </div>
 
-                    <a class="button button-secondary calendar-link" id="calendarLink" data-section="event" href="#" target="_blank" rel="noopener">Agregar fecha al calendario</a>
+                    <a class="button button-secondary calendar-link" id="calendarLink" data-section="event" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+de+Camila+y+Daniel&amp;dates=20270824T220000Z%2F20270825T020000Z&amp;location=Sal%C3%B3n+de+recepciones+Sendero+del+Colibr%C3%AD%2C+Italia+1-39+y+Uni%C3%B3n+Sovi%C3%A9tica+%28Sector+Capulispamba%29" target="_blank" rel="noopener">Agregar fecha al calendario</a>
 
                 </section>
 
@@ -232,7 +221,7 @@
 
                     <div class="wedding-divider" aria-hidden="true">
                         <svg viewBox="0 0 260 60" xmlns="http://www.w3.org/2000/svg">
-                            <path class="divider-line" d="M25 35 C70 20, 95 42, 130 30 C165 18, 190 42, 235 35" />
+                            <path class="divider-line" pathLength="1" d="M25 35 C70 20, 95 42, 130 30 C165 18, 190 42, 235 35" />
 
                             <circle class="divider-dot" cx="130" cy="30" r="4" />
 
@@ -245,11 +234,17 @@
                     </div>
                     <!-- Fin Ramas divisoras -->
 
+                    <section class="section agenda-section" data-section="agenda" aria-labelledby="agendaTitle" hidden>
+                        <h2 id="agendaTitle">Agenda</h2>
+                        <ol class="agenda-list" role="list"></ol>
+                    </section>
+
                     <!-- SECCIÓN PARAMETRIZABLE: contador regresivo -->
                     <section class="section countdown-section" data-section="countdown">
+                        <div class="section-illustration" data-icon="clock" aria-hidden="true"></div>
                         <h2> ¡Se acerca el gran día!</h2>
                         <p>Junto a ti empezamos la cuenta regresiva</p>
-                        <div class="countdown" id="countdown">
+                        <div class="countdown" id="countdown" hidden>
                             <div><strong id="days">00</strong><span>Días</span></div>
                             <div><strong id="hours">00</strong><span>Horas</span></div>
                             <div><strong id="minutes">00</strong><span>Min</span></div>
@@ -273,17 +268,21 @@
                         <h2>Código de vestimenta</h2>
                         <div class="dress-icons">
                             <div class="dress-card">
-                                <svg class="fashion-illustration" viewBox="0 0 88 112" role="img" aria-label="Ilustración lineal de vestido formal">
-                                    <path class="illustration-primary" d="M37 13c0-5 3-9 7-9s7 4 7 9-3 10-7 10-7-5-7-10ZM35 26l-9 7-7 5M53 26l9 7 7 5M35 26l-4 18 13 9 13-9-4-18M44 53 24 98l20 7 20-7-20-45M24 98l-3 7h46l-3-7M37 26l7 10 7-10M44 36v17"/>
-                                    <path class="illustration-accent" d="m24 98 20-5 20 5M33 39l11 6 11-6M28 61l16 6 16-6"/>
-                                </svg>
+                                <div class="dress-art" data-icon="dress" aria-hidden="true">
+                                    <svg class="fashion-illustration" viewBox="0 0 88 112" role="img" aria-label="Ilustración lineal de vestido formal">
+                                        <path class="illustration-primary" d="M37 13c0-5 3-9 7-9s7 4 7 9-3 10-7 10-7-5-7-10ZM35 26l-9 7-7 5M53 26l9 7 7 5M35 26l-4 18 13 9 13-9-4-18M44 53 24 98l20 7 20-7-20-45M24 98l-3 7h46l-3-7M37 26l7 10 7-10M44 36v17"/>
+                                        <path class="illustration-accent" d="m24 98 20-5 20 5M33 39l11 6 11-6M28 61l16 6 16-6"/>
+                                    </svg>
+                                </div>
                                 <strong>Damas</strong>
                             </div>
                             <div class="dress-card">
-                                <svg class="fashion-illustration" viewBox="0 0 88 112" role="img" aria-label="Ilustración lineal de traje formal">
-                                    <path class="illustration-primary" d="M37 13c0-5 3-9 7-9s7 4 7 9-3 10-7 10-7-5-7-10ZM34 26l-12 7-7 20 11 4 5-13v54l-4 7h16l1-33 1 33h16l-4-7V44l5 13 11-4-7-20-12-7M34 26l10 14 10-14M44 40v14M40 43l4 5 4-5M31 44l13 10 13-10M27 98h16M45 98h16"/>
-                                    <path class="illustration-accent" d="m34 26 10 14-5 8-8-4M54 26 44 40l5 8 8-4M40 43l4 5 4-5"/>
-                                </svg>
+                                <div class="dress-art" data-icon="suit" aria-hidden="true">
+                                    <svg class="fashion-illustration" viewBox="0 0 88 112" role="img" aria-label="Ilustración lineal de traje formal">
+                                        <path class="illustration-primary" d="M37 13c0-5 3-9 7-9s7 4 7 9-3 10-7 10-7-5-7-10ZM34 26l-12 7-7 20 11 4 5-13v54l-4 7h16l1-33 1 33h16l-4-7V44l5 13 11-4-7-20-12-7M34 26l10 14 10-14M44 40v14M40 43l4 5 4-5M31 44l13 10 13-10M27 98h16M45 98h16"/>
+                                        <path class="illustration-accent" d="m34 26 10 14-5 8-8-4M54 26 44 40l5 8 8-4M40 43l4 5 4-5"/>
+                                    </svg>
+                                </div>
                                 <strong>Caballeros</strong>
                             </div>
                         </div>
@@ -295,7 +294,7 @@
                     <!-- SECCIÓN PARAMETRIZABLE: regalos y datos bancarios -->
 
                     <section class="section gift-section" data-section="gifts">
-                        <div class="gift-illustration" aria-hidden="true">
+                        <div class="gift-illustration" data-icon="gift" aria-hidden="true">
                             <svg viewBox="0 0 112 84"><path d="M15 36h82v42H15zM10 25h92v13H10zM20 38v40M92 38v40M56 25v53"/><path d="M56 25c-22 0-34-2-34-12 0-8 13-10 34 12Zm0 0c22 0 34-2 34-12 0-8-13-10-34 12Z"/><path class="gift-sprig" d="M56 25C55 16 57 8 63 3M59 13c7-1 11-5 13-9M56 19c-7-4-10-8-11-13"/></svg>
                         </div>
                         <h2 class="gift-heading">Detalles <span class="script-accent">&amp;</span> regalos</h2>
@@ -307,7 +306,7 @@
                         <details class="bank-disclosure">
                             <summary class="button button-secondary">Ver datos bancarios</summary>
                             <div class="bank-details gift-bank-details">
-                                <div class="bank-row bank-row-primary" data-bank-row><strong>Banco</strong><span data-gift-value="bank">Pichincha</span></div>
+                                <div class="bank-row bank-row-primary" data-bank-row><strong><span class="bank-emblem" data-icon="bank" aria-hidden="true"></span>Banco</strong><span data-gift-value="bank">Pichincha</span></div>
                                 <div class="bank-row"><strong>Titular</strong><span data-gift-value="accountHolder">Daniel Rosendo Sánchez Perez</span></div>
                                 <div class="bank-row" data-account-row><strong>Cuenta</strong><span data-gift-value="account">Ahorros · 5999999999</span></div>
                             </div>
@@ -320,6 +319,7 @@
 
                     <!-- SECCIÓN PARAMETRIZABLE: confirmación de asistencia y enlace de WhatsApp -->
                     <section class="section" data-section="rsvp">
+                        <div class="section-illustration" data-icon="rsvp" aria-hidden="true"></div>
                         <h2>Confirma tu asistencia</h2>
                         <p>Por favor confirma tu asistencia antes del 10 de agosto de 2027. Tu presencia hará este día aún más especial.</p>
 
@@ -333,8 +333,9 @@
                     <!-- SECCIÓN PARAMETRIZABLE: mensaje final de despedida -->
                     <section class="section final-message" data-section="closing">
                         <div class="final-names">
-                            Camila
-                            <span>&</span> Daniel
+                            <span class="couple-name">Camila</span>
+                            <span class="ampersand">&amp;</span>
+                            <span class="couple-name">Daniel</span>
                         </div>
                         <p>
                             No imaginamos este día sin ti. Prepárate para celebrar, brindar, bailar y vivir momentos que quedarán en la memoria. Nos llena de alegría poder compartirlos contigo.
@@ -382,7 +383,7 @@
                 ×
             </button>
             <div class="map-frame-wrapper">
-                <iframe id="mapIframe" title="Mapa de la ubicación del evento" src="" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
+                <iframe id="mapIframe" title="Mapa de la ubicación del evento" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
                 </iframe>
             </div>
 
@@ -397,12 +398,14 @@
     <script src="js/app.js"></script>
     <script src="js/gifts.js"></script>
     <script src="js/music.js"></script>
-    <script src="js/navigation.js"></script>
     <script src="js/countdown.js"></script>
     <script src="js/maps.js"></script>
     <script src="js/gallery.js"></script>
     <script src="js/whatsapp.js"></script>
     <script src="js/calendar.js"></script>
+    <script src="js/illustrations.js"></script>
+    <script src="js/motion.js"></script>
+    <script src="js/navigation.js"></script>
 </body>
 
 </html>
