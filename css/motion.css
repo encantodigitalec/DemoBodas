@@ -13,15 +13,16 @@
 .hero .hero-names { position: relative; max-width: 100%; line-height: .97; text-wrap: balance; }
 .hero .couple-name { display: block; }
 .final-names .ampersand { display: inline; margin: 0; }
+.event-details-section .final-names,
 .final-message .final-names {
   display: grid;
   justify-items: center;
   gap: .18em;
   max-inline-size: 100%;
-  margin-block-end: clamp(1.1rem, 5vw, 1.7rem);
   line-height: 1.12;
 }
-.final-message .couple-name {
+.final-message .final-names { margin-block-end: clamp(1.1rem, 5vw, 1.7rem); }
+.final-names .couple-name {
   max-inline-size: 100%;
   margin: 0;
   font-size: inherit;

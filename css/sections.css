@@ -1612,6 +1612,7 @@ body {
 .event-details-section .final-names {
   margin-bottom: var(--space-md);
   color: var(--color-principal);
+  font-size: clamp(1.875rem, 9vw, 3rem);
 }
 
 .event-details-section > p:not(.event-intro) {
